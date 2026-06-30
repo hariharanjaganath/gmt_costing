@@ -1,0 +1,75 @@
+import pandas as pd
+
+fabrics = []
+
+first = True
+
+while True:
+
+# Supplier
+    if first:
+        supplier = input("Enter Supplier Name: ")
+    else:
+        same = input("Same supplier as previous? (yes/no): ").lower()
+
+        if same == "yes":
+            supplier = fabrics[-1]["Supplier"]
+        else:
+            supplier = input("Enter Supplier Name: ")
+
+# Fabric Details
+    fabric_name = input("Enter Fabric Name: ")
+    fabric_type = input("Enter Fabric Type (Knit/Woven): ")
+
+    bulk_cu = float(input("Bulk Actual C/U: "))
+    cu_margin = float(input("C/U Margin: "))
+
+    costing_cu = bulk_cu + cu_margin
+
+    price = float(input("Price per Meter: "))
+
+#Charges
+    if first or same == "no":
+        transport = float(input("Transport Cost: "))
+        interest = float(input("Interest Cost: "))
+    else:
+        transport = 0
+        interest = 0
+
+#Calculations
+    fabric_amount = costing_cu * price
+    total_cost = fabric_amount + transport + interest
+
+#Store Record
+    fabrics.append({
+        "Supplier": supplier,
+        "Fabric Name": fabric_name,
+        "Fabric Type": fabric_type,
+        "Bulk Actual C/U": bulk_cu,
+        "C/U Margin": cu_margin,
+        "Costing C/U": costing_cu,
+        "Price/Meter": price,
+        "Fabric Amount": round(fabric_amount, 2),
+        "Transport": transport,
+        "Interest": interest,
+        "Total Cost": round(total_cost, 2)
+    })
+
+    first = False
+
+    choice = input("\nAdd another fabric? (yes/no): ").lower()
+
+    if choice == "no":
+        break
+
+
+# DataFrame
+
+fabric_df = pd.DataFrame(fabrics)
+
+print("\n========== FABRIC COSTING ==========\n")
+print(fabric_df)
+
+print("\n-----------------------------------")
+print(f"Total Fabric Cost : ₹{fabric_df['Total Cost'].sum():.2f}")
+print("-----------------------------------")
